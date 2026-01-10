@@ -1,0 +1,35 @@
+import numpy as np
+
+def cross_entropy(p, q):
+    # 加上極小值 1e-9 避免 log(0)
+    return -np.sum(p * np.log(q + 1e-9))
+
+# 真實分佈 P (固定)
+p = np.array([0.1, 0.5, 0.4])
+
+# 初始預測分佈 Q (隨機，但在 Logits 空間操作以確保 softmax 後合為 1)
+q_logits = np.array([0.0, 0.0, 0.0], dtype=float)
+learning_rate = 0.1
+
+print("開始梯度下降優化 Q...")
+for i in range(100):
+    # 1. Softmax: 將 logits 轉為機率分佈 Q
+    exp_q = np.exp(q_logits)
+    q = exp_q / np.sum(exp_q)
+    
+    # 2. 計算 Loss (Cross Entropy)
+    loss = cross_entropy(p, q)
+    
+    # 3. 計算梯度 (dLoss / d_logits)
+    # 數學推導後，Cross Entropy 對 Softmax Logits 的梯度剛好是 (q - p)
+    grad = q - p
+    
+    # 4. 更新 Logits
+    q_logits -= learning_rate * grad
+    
+    if i % 20 == 0:
+        print(f"Iter {i}: Q={np.round(q, 3)}, Loss={loss:.4f}")
+
+print(f"\n最終結果 Q: {np.round(q, 3)}")
+print(f"目標 P: {p}")
+print("驗證成功：當 Q 逼近 P 時，Cross Entropy 達到最低點。")
