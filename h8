@@ -1,0 +1,25 @@
+# 1. 查表法 (Memoization) - Top-Down (自頂向下)
+# 使用遞迴，但把算過的存起來
+memo = {}
+def C_memo(n, k):
+    if k == 0 or k == n: return 1
+    if k > n: return 0
+    if (n, k) in memo: return memo[(n, k)]
+    
+    memo[(n, k)] = C_memo(n-1, k-1) + C_memo(n-1, k)
+    return memo[(n, k)]
+
+# 2. 動態規劃 (Dynamic Programming) - Bottom-Up (自底向上)
+# 使用迴圈，從 C(0,0) 一路填表填到 C(n,k)
+def C_dp(n, k):
+    C = [[0 for _ in range(k + 1)] for _ in range(n + 1)]
+    for i in range(n + 1):
+        for j in range(min(i, k) + 1):
+            if j == 0 or j == i:
+                C[i][j] = 1
+            else:
+                C[i][j] = C[i-1][j-1] + C[i-1][j]
+    return C[n][k]
+
+print(C_memo(10, 2)) # 45
+print(C_dp(10, 2))   # 45
