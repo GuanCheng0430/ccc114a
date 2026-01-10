@@ -1,15 +1,15 @@
 def power_of_two(n):
-    # 方法 1: 使用次方運算子 (最直觀)
+    # 方法 1: 
     print(f"Method 1: {2 ** n}")
 
-    # 方法 2: 使用內建 pow 函數
+    # 方法 2: 
     print(f"Method 2: {pow(2, n)}")
 
-    # 方法 3: 位元左移 (Bitwise Shift) - 效率最高，專用於 2 的次方
+    # 方法 3: 
     # 1 << n 等同於 binary 的 1 後面補 n 個 0
     print(f"Method 3: {1 << n}")
 
-    # 方法 4: 迴圈迭代 (Iterative) - 基礎演算法練習
+    # 方法 4: 
     res = 1
     for _ in range(n):
         res *= 2
