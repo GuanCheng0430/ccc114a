@@ -9,7 +9,7 @@
 
 ---
 
-| **習題 1** |  [連結]((https://github.com/GuanCheng0430/ccc114a/blob/main/546640449_1429568518117993_7506658681008322856_n.jpg)
+| **習題 1** | [連結](https://github.com/GuanCheng0430/ccc114a/blob/main/546640449_1429568518117993_7506658681008322856_n.jpg)
 
 | **習題 2** | **$f(n)=2^n$ 的四種解法** | [連結](https://github.com/GuanCheng0430/ccc114a/blob/main/h2) | 位元運算、遞迴、迭代、複雜度分析 |
 
