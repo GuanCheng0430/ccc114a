@@ -1,0 +1,16 @@
+import itertools
+
+# 1. 排列 (Permutations): 取出所有排列順序
+# 例如 TSP 問題中列出所有城市走法
+print(list(itertools.permutations([1, 2, 3], 2))) 
+# 輸出: [(1, 2), (1, 3), (2, 1), (2, 3), (3, 1), (3, 2)]
+
+# 2. 組合 (Combinations): 取出組合，不計順序
+# 例如背包問題中選擇物品
+print(list(itertools.combinations([1, 2, 3], 2))) 
+# 輸出: [(1, 2), (1, 3), (2, 3)]
+
+# 3. 笛卡兒積 (Product): 等同於巢狀迴圈
+# 用於暴力破解密碼 (例如 2 個位元的所有 0/1 組合)
+print(list(itertools.product([0, 1], repeat=2))) 
+# 輸出: [(0, 0), (0, 1), (1, 0), (1, 1)]
