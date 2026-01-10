@@ -1,0 +1,20 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 模擬數據 y = 3x + 4 + noise
+X = 2 * np.random.rand(100, 1)
+y = 4 + 3 * X + np.random.randn(100, 1)
+
+# 補上 x0 = 1 的項 (截距項)
+X_b = np.c_[np.ones((100, 1)), X]
+
+# 方法 1: 正規方程 (Normal Equation) - 直接公式解
+# theta = (X^T * X)^-1 * X^T * y
+theta_best = np.linalg.inv(X_b.T.dot(X_b)).dot(X_b.T).dot(y)
+print(f"Normal Equation 解: Intercept={theta_best[0]}, Slope={theta_best[1]}")
+
+# 方法 2: 使用 Scikit-Learn
+from sklearn.linear_model import LinearRegression
+lin_reg = LinearRegression()
+lin_reg.fit(X, y)
+print(f"Scikit-Learn 解: Intercept={lin_reg.intercept_}, Slope={lin_reg.coef_}")
